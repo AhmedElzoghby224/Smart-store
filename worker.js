@@ -91,7 +91,7 @@ footer {padding:38px 15px!important;background:#252525!important;color:#eee!impo
 </section>`;
 
     page = page.replace("</head>", style + "\n</head>");
-    page = page.replace("<header>", topbar + "\n<header>");
+    page = page.replace("<body>", "<body>\n" + topbar);
     page = page.replace("</section>", "</section>" + trust);
     page = page.replace("<footer>", benefits + "\n<footer>");
 
