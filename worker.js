@@ -1,3 +1,4 @@
+
 export default {
   async fetch(request) {
     if (request.method !== "GET" && request.method !== "HEAD") {
@@ -12,8 +13,90 @@ export default {
       return new Response("Store file not found", { status: 502 });
     }
 
+    let page = await response.text();
+
+    const style = `
+<style>
+body {background:#f7f8fa!important;color:#252525}
+header {padding:16px 6%!important;background:#fffffffa!important;box-shadow:0 5px 25px #17255412!important}
+.logo {font-size:25px!important;letter-spacing:1.5px;color:#a77b2f!important}
+.cart,.btn,.add {transition:all .25s ease!important}
+.cart {padding:10px 20px!important;font-weight:800!important}
+.hero {padding:85px 6% 75px!important;background:radial-gradient(circle at 15% 20%,#f2e5c9 0,transparent 28%),linear-gradient(120deg,#fff 0%,#f8f3e9 55%,#fff 100%)!important}
+.hero h1 {font-size:clamp(34px,6vw,60px)!important;line-height:1.5!important}
+.hero p {font-size:16px!important;line-height:2!important}
+.btn {padding:14px 32px!important;box-shadow:0 8px 20px #b58a3a35}
+.btn:hover,.add:hover {transform:translateY(-3px)}
+.wrap {max-width:1320px!important;padding:48px 5%!important}
+h2 {font-size:27px!important;margin-bottom:22px!important}
+.search {padding:16px 20px!important;border-radius:15px!important}
+.categories button {padding:10px 18px!important;transition:.2s}
+.grid {grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:23px!important}
+.product {border-radius:20px!important;box-shadow:0 8px 28px #1725540d!important;transition:transform .25s,box-shadow .25s!important}
+.product:hover {transform:translateY(-7px)!important;box-shadow:0 18px 35px #17255418!important}
+.pic {height:225px!important;background:#f4f4f4!important}
+.info {padding:18px!important;gap:9px!important}
+.info h3 {font-size:16px!important}
+.price {font-size:20px!important}
+.add {padding:11px!important;border-radius:12px!important;font-weight:800!important}
+.notice {border-radius:17px!important;padding:19px!important;line-height:2!important}
+footer {padding:38px 15px!important;background:#252525!important;color:#eee!important}
+#cartPanel {backdrop-filter:blur(5px)}
+.cartbox {border-radius:22px!important;padding:25px!important}
+.ss-top {background:#252525;color:#fff;text-align:center;padding:10px 12px;font-size:13px}
+.ss-trust {max-width:1200px;margin:25px auto 0;padding:0 5%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ss-trust article,.ss-benefit article {background:white;border:1px solid #eee8dc;border-radius:17px;padding:19px 12px;text-align:center;box-shadow:0 6px 20px #17255408}
+.ss-trust strong,.ss-benefit strong {display:block;color:#9a712d;font-size:16px;margin-bottom:5px}
+.ss-trust span,.ss-benefit span {font-size:12px;color:#777;line-height:1.8}
+.ss-benefits {max-width:1200px;margin:15px auto 45px;padding:0 5%}
+.ss-benefits h2 {text-align:center;margin-bottom:22px}
+.ss-benefit-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ss-benefit article {padding:25px 16px}
+.ss-icon {font-size:30px;display:block;margin-bottom:10px}
+@media(max-width:600px) {
+ .hero {padding:55px 5% 48px!important}
+ .hero p {font-size:14px!important}
+ .wrap {padding:32px 4%!important}
+ .grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .pic {height:155px!important}
+ .info {padding:11px!important}
+ .ss-trust {gap:7px;padding:0 3%}
+ .ss-trust article {padding:13px 5px}
+ .ss-trust strong {font-size:12px}
+ .ss-trust span {font-size:10px}
+ .ss-benefit-grid {grid-template-columns:1fr}
+ .ss-benefits {padding:0 4%}
+ .logo {font-size:19px!important}
+}
+</style>`;
+
+    const topbar = `
+<div class="ss-top">✨ أهلاً بيك في SMART STORE — اختيارات مميزة وطلب سهل عبر واتساب</div>`;
+
+    const trust = `
+<div class="ss-trust">
+ <article><strong>🛍️ تشكيلة متنوعة</strong><span>منتجات مختارة لاحتياجاتك اليومية</span></article>
+ <article><strong>💬 طلب سهل</strong><span>تواصل مباشر لتأكيد طلبك</span></article>
+ <article><strong>🤝 تعامل واضح</strong><span>تأكيد السعر والتوافر قبل الاتفاق</span></article>
+</div>`;
+
+    const benefits = `
+<section class="ss-benefits">
+ <h2>ليه تختار <span>SMART STORE</span>؟</h2>
+ <div class="ss-benefit-grid">
+  <article><span class="ss-icon">✨</span><strong>اختيارات متنوعة</strong><span>اكتشف منتجات مختلفة في مكان واحد.</span></article>
+  <article><span class="ss-icon">📱</span><strong>تجربة تسوق سهلة</strong><span>ابحث عن المنتج وأضفه للسلة بسهولة.</span></article>
+  <article><span class="ss-icon">💬</span><strong>خدمة عملاء مباشرة</strong><span>تواصل معنا للاستفسار عن المنتجات والطلبات.</span></article>
+ </div>
+</section>`;
+
+    page = page.replace("</head>", style + "\n</head>");
+    page = page.replace("<header>", topbar + "\n<header>");
+    page = page.replace("</section>", "</section>" + trust);
+    page = page.replace("<footer>", benefits + "\n<footer>");
+
     return new Response(
-      request.method === "HEAD" ? null : await response.text(),
+      request.method === "HEAD" ? null : page,
       {
         status: 200,
         headers: {
