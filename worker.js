@@ -68,6 +68,111 @@ footer {padding:38px 15px!important;background:#252525!important;color:#eee!impo
  .ss-benefits {padding:0 4%}
  .logo {font-size:19px!important}
 }
+/* SMART STORE PREMIUM DESIGN */
+:root{
+  --bg:#faf8f3;
+  --gold:#b58a3a;
+  --ink:#24211c;
+}
+body{
+  background:linear-gradient(180deg,#fffdf9,#f7f4ed)!important;
+}
+header{
+  min-height:76px!important;
+  padding:15px 5%!important;
+  border-bottom:1px solid #eee5d6!important;
+}
+.logo{
+  font-size:28px!important;
+  letter-spacing:2px!important;
+}
+.hero{
+  min-height:360px!important;
+  padding:90px 6%!important;
+  background:radial-gradient(ellipse at 15% 20%,#ead8b6,transparent 35%),linear-gradient(120deg,#fff,#f8f1e5)!important;
+  border-radius:0 0 35px 35px!important;
+}
+.hero h1{
+  font-size:clamp(32px,5vw,58px)!important;
+  font-weight:900!important;
+}
+.hero p{
+  max-width:650px!important;
+  margin:18px auto!important;
+  color:#6e685e!important;
+  line-height:2!important;
+}
+.btn{
+  border-radius:999px!important;
+  background:linear-gradient(135deg,#c9a45d,#a77b2f)!important;
+  color:white!important;
+  font-weight:900!important;
+  padding:14px 25px!important;
+}
+.wrap{
+  max-width:1440px!important;
+  padding:55px 5%!important;
+}
+.wrap h2{
+  font-size:30px!important;
+  font-weight:900!important;
+}
+.grid{
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important;
+  gap:24px!important;
+}
+.product{
+  border:1px solid #eee7db!important;
+  border-radius:22px!important;
+  background:white!important;
+  box-shadow:0 8px 28px #4c3b1b0b!important;
+  overflow:hidden!important;
+}
+.product:hover{
+  transform:translateY(-5px)!important;
+  box-shadow:0 18px 38px #4c3b1b18!important;
+}
+.pic{
+  height:250px!important;
+  background:#f5f2eb!important;
+}
+.info{
+  padding:18px!important;
+  gap:12px!important;
+}
+.info h3{
+  font-size:16px!important;
+  line-height:1.8!important;
+}
+.price{
+  color:#98702c!important;
+  font-size:21px!important;
+  font-weight:900!important;
+}
+.add{
+  border-radius:999px!important;
+  background:#28251f!important;
+  color:white!important;
+  font-weight:800!important;
+  padding:12px!important;
+}
+.add:hover{
+  background:#a77b2f!important;
+}
+footer{
+  background:linear-gradient(135deg,#29251f,#40372a)!important;
+  border-radius:28px 28px 0 0!important;
+}
+@media(max-width:600px){
+  .hero{min-height:0!important;padding:55px 5%!important}
+  .wrap{padding:35px 4%!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .pic{height:160px!important}
+  .info{padding:12px!important}
+  .info h3{font-size:13px!important}
+  .price{font-size:17px!important}
+  .add{font-size:12px!important;padding:10px 8px!important}
+}
 </style>`;
 
     const topbar = `
@@ -86,16 +191,14 @@ footer {padding:38px 15px!important;background:#252525!important;color:#eee!impo
 <section class="ss-benefits">
  <h2>ليه تختار <span>SMART STORE</span>؟</h2>
  <div class="ss-benefit-grid">
-  <article><span class="ss-icon">✨</span><strong>اختيارات متنوعة</strong><span>اكتشف منتجات مختلفة في مكان واحد.</span></article>
-  <article><span class="ss-icon">📱</span><strong>تجربة تسوق سهلة</strong><span>ابحث عن المنتج وأضفه للسلة بسهولة.</span></article>
+ <article><span class="ss-icon">📱</span><strong>تجربة تسوق سهلة</strong><span>ابحث عن المنتج وأضفه للسلة بسهولة.</span></article>
   <article><span class="ss-icon">💬</span><strong>خدمة عملاء مباشرة</strong><span>تواصل معنا للاستفسار عن المنتجات والطلبات.</span></article>
  </div>
 </section>`;
 
     page = page.replace("</head>", style + "\n</head>");
     page = page.replace("<body>", "<body>\n" + topbar);
-    page = page.replace("</section>", "</section>" + trust);
-    page = page.replace("<footer>", benefits + "\n<footer>");
+    page = page.replace('<footer>', trust + benefits + '\n<footer>');
 
     return new Response(
       request.method === "HEAD" ? null : page,
