@@ -43,7 +43,7 @@ h2 {font-size:27px!important;margin-bottom:22px!important}
 footer {padding:38px 15px!important;background:#252525!important;color:#eee!important}
 #cartPanel {backdrop-filter:blur(5px)}
 .cartbox {border-radius:22px!important;padding:25px!important}
-.ss-top {display:block!important;width:100%!important;box-sizing:border-box!important;min-height:42px!important;height:auto!important;padding:10px 14px!important;overflow:visible!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important;text-align:center!important;line-height:1.8!important;font-size:13px!important;color:#fff!important;background:#252525!important;position:relative!important;z-index:20!important}
+.ss-top {display:block!important;width:100%!important;box-sizing:border-box!important;min-height:44px!important;height:auto!important;padding:12px 10px!important;overflow:visible!important;white-space:normal!important;text-align:center!important;line-height:1.8!important;font-size:14px!important;color:#fff!important;background:#252525!important;position:relative!important;z-index:20!important}
 .ss-trust {max-width:1200px;margin:25px auto 0;padding:0 5%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .ss-trust article,.ss-benefit article {background:white;border:1px solid #eee8dc;border-radius:17px;padding:19px 12px;text-align:center;box-shadow:0 6px 20px #17255408}
 .ss-trust strong,.ss-benefit strong {display:block;color:#9a712d;font-size:16px;margin-bottom:5px}
@@ -71,7 +71,9 @@ footer {padding:38px 15px!important;background:#252525!important;color:#eee!impo
 </style>`;
 
     const topbar = `
-<div class="ss-top" dir="rtl">✨ أهلاً بيك في SMART STORE — اختيارات مميزة وطلب سهل عبر واتساب</div>`;
+<div class="ss-top" dir="rtl" style="display:block;width:100%;min-height:44px;padding:12px 10px;background:#252525;color:#ffffff;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.8;white-space:normal;overflow:visible;box-sizing:border-box;">
+✨ أهلاً بيك في SMART STORE — اختيارات مميزة وطلب سهل عبر واتساب
+</div>`;
 
     const trust = `
 <div class="ss-trust">
