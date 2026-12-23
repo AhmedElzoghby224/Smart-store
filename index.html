@@ -758,8 +758,7 @@ function renderProducts(){
   document.getElementById("grid").innerHTML=shown.length?shown.map(p=>`
     <article class="product" onclick="openProductDetails(${p.id})" style="cursor:pointer">
       <div class="pic">
-        <img src="${p.id===30?'https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/931915399_1120319904385204_6634334414865259840_n.webp':p.image}" alt="${p.name}" loading="lazy">
-      </div>
+        <img src="${p.id===2?'https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/930455724_1852332766023653_5087026651097009512_n.webp':p.id===30?'https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/931915399_1120319904385204_6634334414865259840_n.webp':p.image}" alt="${p.name}" loading="lazy">
       <div class="info">
         <h3>${p.name}</h3>
         <div class="desc">${p.desc}</div>
@@ -775,12 +774,15 @@ function openProductDetails(id){
   const p=products.find(x=>x.id===id);
   if(!p)return;
 
-  const photos=id===30?[
-    "https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/931915399_1120319904385204_6634334414865259840_n.webp",
-    "https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/932419369_2414662765950636_392825266519993792_n.webp",
-    "https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/932563722_4128618494107149_5400134665230074793_n.webp"
-  ]:[p.image];
-
+  const photos=id===2?[
+  "https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/930455724_1852332766023653_5087026651097009512_n.webp",
+  "https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/931883311_4759501647707062_101472338429910598_n.webp",
+  "https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/935469687_2515433252199567_9201391358179792648_n.webp"
+]:id===30?[
+  "https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/931915399_1120319904385204_6634334414865259840_n.webp",
+  "https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/932419369_2414662765950636_392825266519993792_n.webp",
+  "https://raw.githubusercontent.com/AhmedElzoghby224/Smart-store/main/images/932563722_4128618494107149_5400134665230074793_n.webp"
+]:[p.image];
   let old=document.getElementById("productDetails");
   if(old)old.remove();
 
