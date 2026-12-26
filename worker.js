@@ -25,7 +25,7 @@ header {padding:16px 6%!important;background:#fffffffa!important;box-shadow:0 5p
 .hero {padding:85px 6% 75px!important;background:radial-gradient(circle at 15% 20%,#f2e5c9 0,transparent 28%),linear-gradient(120deg,#fff 0%,#f8f3e9 55%,#fff 100%)!important}
 .hero h1 {font-size:clamp(34px,6vw,60px)!important;line-height:1.5!important}
 .hero p {font-size:16px!important;line-height:2!important}
-.btn {padding:14px 32px!important;box-shadow:0 8px 20px #b58a3a35}
+.btn {font-size:clamp(14px,1.8vw,19px)!important;padding:clamp(10px,1.5vw,15px) clamp(20px,3vw,32px)!important;white-space:nowrap!important;box-shadow:0 8px 20px #b58a3a35}
 .btn:hover,.add:hover {transform:translateY(-3px)}
 .wrap {max-width:1320px!important;padding:48px 5%!important}
 h2 {font-size:27px!important;margin-bottom:22px!important}
