@@ -173,6 +173,35 @@ footer{
   .price{font-size:17px!important}
   .add{font-size:12px!important;padding:10px 8px!important}
 }
+
+.product {
+  transition:transform .3s ease,box-shadow .3s ease!important;
+}
+.pic {
+  overflow:hidden!important;
+}
+.pic img {
+  transition:transform .45s ease!important;
+}
+.add {
+  transition:background .25s ease,transform .25s ease!important;
+}
+.add:active {
+  transform:scale(.97)!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  .product:hover {
+    transform:translateY(-8px)!important;
+    box-shadow:0 20px 42px #4c3b1b20!important;
+  }
+  .product:hover .pic img {
+    transform:scale(1.07)!important;
+  }
+  .add:hover {
+    background:#b58a3a!important;
+    color:white!important;
+  }
+}
 </style>`;
 
     const topbar = `
