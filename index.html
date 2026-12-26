@@ -515,11 +515,8 @@ html body .add {
 </head>
 <body>
 <header><div class="logo">SMART STORE</div><button class="cart" onclick="openCart()">السلة (<span id="count">0</span>)</button></header>
-<section class="hero" style="position:relative;overflow:hidden;padding:85px 6%;background:linear-gradient(120deg,#fff 0%,#f3e9d7 55%,#fff 100%);">
-  <div style="max-width:1000px;margin:auto;">
-    <div style="display:inline-block;background:#fff;border:1px solid #e8d9ba;border-radius:30px;padding:8px 18px;color:#9b742e;font-weight:800;margin-bottom:18px;">
-      ✦ SMART STORE | تجربة تسوق مختلفة
-    </div>
+
+<section
     <h1 style="font-size:clamp(36px,6vw,68px);font-weight:900;line-height:1.45;color:#29251e;margin:10px 0;">
       كل اللي تحتاجه<br>
       <span style="color:#a77b2f;">في مكان واحد</span>
@@ -546,14 +543,28 @@ html body .add {
 </section>
 <main class="wrap" id="products">
 <h2>تسوق حسب <span>القسم</span></h2>
-<div class="categories">
-<button class="active" onclick="filterProducts('all',this)">كل المنتجات</button>
-<button onclick="filterProducts('mobile',this)">إكسسوارات الموبايل</button>
-<button onclick="filterProducts('home',this)">المنزل</button>
-<button onclick="filterProducts('personal',this)">العناية الشخصية</button>
-<button onclick="filterProducts('wallets',this)">محافظ وإكسسوارات</button>
-<button onclick="filterProducts('gifts',this)">هدايا ومتفرقات</button>
+
+<div class="categories" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:24px 0 28px;">
+<button class="active" type="button" onclick="filterProducts('all',this)" style="background:linear-gradient(135deg,#29251e,#51432c);color:white;border:1px solid #c6a66b;border-radius:18px;padding:20px 12px;text-align:right;min-height:112px;">
+<span style="font-size:28px;">✦</span><br><strong>كل المنتجات</strong><br><small>اكتشف كل الاختيارات</small>
+</button>
+<button type="button" onclick="filterProducts('mobile',this)" style="background:#fff;border:1px solid #eee2ce;border-radius:18px;padding:20px 12px;text-align:right;min-height:112px;">
+<span style="font-size:28px;">📱</span><br><strong>إكسسوارات الموبايل</strong><br><small>شواحن وكابلات وأكثر</small>
+</button>
+<button type="button" onclick="filterProducts('home',this)" style="background:#fff;border:1px solid #eee2ce;border-radius:18px;padding:20px 12px;text-align:right;min-height:112px;">
+<span style="font-size:28px;">🏠</span><br><strong>المنزل</strong><br><small>اختيارات للحياة اليومية</small>
+</button>
+<button type="button" onclick="filterProducts('personal',this)" style="background:#fff;border:1px solid #eee2ce;border-radius:18px;padding:20px 12px;text-align:right;min-height:112px;">
+<span style="font-size:28px;">✨</span><br><strong>العناية الشخصية</strong><br><small>اهتم بتفاصيل يومك</small>
+</button>
+<button type="button" onclick="filterProducts('wallets',this)" style="background:#fff;border:1px solid #eee2ce;border-radius:18px;padding:20px 12px;text-align:right;min-height:112px;">
+<span style="font-size:28px;">👛</span><br><strong>محافظ وإكسسوارات</strong><br><small>أناقة واستخدام عملي</small>
+</button>
+<button type="button" onclick="filterProducts('gifts',this)" style="background:#fff;border:1px solid #eee2ce;border-radius:18px;padding:20px 12px;text-align:right;min-height:112px;">
+<span style="font-size:28px;">🎁</span><br><strong>هدايا ومتفرقات</strong><br><small>أفكار واختيارات متنوعة</small>
+</button>
 </div>
+
 <input id="search" class="search" type="search" placeholder="ابحث عن منتج..." oninput="renderProducts()">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>منتجات <span>المتجر</span></h2><span style="color:#8a8173;font-size:13px">38 اختيارًا متنوعًا</span></div>
 <div class="grid" id="grid"></div>
